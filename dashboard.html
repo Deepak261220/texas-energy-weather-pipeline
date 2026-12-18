@@ -18,6 +18,12 @@ section{background:#1e293b;border-radius:12px;padding:18px;margin:14px 0}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border-bottom:1px solid #334155;padding:6px 8px;text-align:left}
 footer{color:#94a3b8;font-size:13px;margin:20px 0}
+/*alignment-fix*/ .lbl{flex:none;text-align:right} .val{flex:none} .track{display:inline-block;width:420px;max-width:55vw;background:#eef2f5;border-radius:4px;flex:none} .track .bar{display:block}
+.bar-row,.row{display:flex;align-items:center}
+.bar-label,.label{flex:none;text-align:right}
+.bar-track,.track,.barwrap{flex:none;width:420px;max-width:55vw}
+.bar-fill,.bar{box-sizing:border-box}
+.bar-value,.value{flex:none}
 </style></head><body><main>
 <h1>Texas Energy and Weather Pipeline</h1>
 <p class="sub">ERCOT-style daily demand vs weather - 2025-01-01 to 2025-06-29 - 180 days - zones: Central, Houston, North, South, West</p>
@@ -30,24 +36,24 @@ footer{color:#94a3b8;font-size:13px;margin:20px 0}
 <div class="card"><div class="k">Average temperature</div><div class="v">67.4F</div></div>
 <div class="card"><div class="k">Average net demand</div><div class="v">19,980.6 MW</div><div class="k">demand minus wind</div></div>
 </div>
-<section><h2>Average demand by ERCOT zone</h2><div class="row"><span class="lab">West</span><span class="barwrap"><span class="bar" style="width:100.0%"></span></span><span class="val">35,499 MW</span></div>
-<div class="row"><span class="lab">Houston</span><span class="barwrap"><span class="bar" style="width:99.8%"></span></span><span class="val">35,424 MW</span></div>
-<div class="row"><span class="lab">Central</span><span class="barwrap"><span class="bar" style="width:97.7%"></span></span><span class="val">34,683 MW</span></div>
-<div class="row"><span class="lab">North</span><span class="barwrap"><span class="bar" style="width:96.2%"></span></span><span class="val">34,159 MW</span></div>
-<div class="row"><span class="lab">South</span><span class="barwrap"><span class="bar" style="width:94.7%"></span></span><span class="val">33,635 MW</span></div>
+<section><h2>Average demand by ERCOT zone</h2><div class="row"><span class="lab">West</span><span class="barwrap"><span class='track'><span class="bar" style="width:100.0%"></span></span></span><span class="val">35,499 MW</span></div>
+<div class="row"><span class="lab">Houston</span><span class="barwrap"><span class='track'><span class="bar" style="width:99.8%"></span></span></span><span class="val">35,424 MW</span></div>
+<div class="row"><span class="lab">Central</span><span class="barwrap"><span class='track'><span class="bar" style="width:97.7%"></span></span></span><span class="val">34,683 MW</span></div>
+<div class="row"><span class="lab">North</span><span class="barwrap"><span class='track'><span class="bar" style="width:96.2%"></span></span></span><span class="val">34,159 MW</span></div>
+<div class="row"><span class="lab">South</span><span class="barwrap"><span class='track'><span class="bar" style="width:94.7%"></span></span></span><span class="val">33,635 MW</span></div>
 </section>
-<section><h2>Average demand by month</h2><div class="row"><span class="lab">2025-01</span><span class="barwrap"><span class="bar" style="width:84.2%"></span></span><span class="val">34,252 MW</span></div>
-<div class="row"><span class="lab">2025-02</span><span class="barwrap"><span class="bar" style="width:80.3%"></span></span><span class="val">32,671 MW</span></div>
-<div class="row"><span class="lab">2025-03</span><span class="barwrap"><span class="bar" style="width:79.1%"></span></span><span class="val">32,180 MW</span></div>
-<div class="row"><span class="lab">2025-04</span><span class="barwrap"><span class="bar" style="width:79.3%"></span></span><span class="val">32,275 MW</span></div>
-<div class="row"><span class="lab">2025-05</span><span class="barwrap"><span class="bar" style="width:90.0%"></span></span><span class="val">36,617 MW</span></div>
-<div class="row"><span class="lab">2025-06</span><span class="barwrap"><span class="bar" style="width:100.0%"></span></span><span class="val">40,687 MW</span></div>
+<section><h2>Average demand by month</h2><div class="row"><span class="lab">2025-01</span><span class="barwrap"><span class='track'><span class="bar" style="width:84.2%"></span></span></span><span class="val">34,252 MW</span></div>
+<div class="row"><span class="lab">2025-02</span><span class="barwrap"><span class='track'><span class="bar" style="width:80.3%"></span></span></span><span class="val">32,671 MW</span></div>
+<div class="row"><span class="lab">2025-03</span><span class="barwrap"><span class='track'><span class="bar" style="width:79.1%"></span></span></span><span class="val">32,180 MW</span></div>
+<div class="row"><span class="lab">2025-04</span><span class="barwrap"><span class='track'><span class="bar" style="width:79.3%"></span></span></span><span class="val">32,275 MW</span></div>
+<div class="row"><span class="lab">2025-05</span><span class="barwrap"><span class='track'><span class="bar" style="width:90.0%"></span></span></span><span class="val">36,617 MW</span></div>
+<div class="row"><span class="lab">2025-06</span><span class="barwrap"><span class='track'><span class="bar" style="width:100.0%"></span></span></span><span class="val">40,687 MW</span></div>
 
 <p class="sub">Demand rises into summer as average temperature climbs from 50.2F in 2025-01 to 84.9F in 2025-06.</p></section>
-<section><h2>Average demand by temperature band</h2><div class="row"><span class="lab">Below 50F</span><span class="barwrap"><span class="bar" style="width:88.6%"></span></span><span class="val">36,037 MW</span></div>
-<div class="row"><span class="lab">50-65F</span><span class="barwrap"><span class="bar" style="width:79.5%"></span></span><span class="val">32,361 MW</span></div>
-<div class="row"><span class="lab">65-80F</span><span class="barwrap"><span class="bar" style="width:80.2%"></span></span><span class="val">32,642 MW</span></div>
-<div class="row"><span class="lab">80-95F</span><span class="barwrap"><span class="bar" style="width:100.0%"></span></span><span class="val">40,696 MW</span></div>
+<section><h2>Average demand by temperature band</h2><div class="row"><span class="lab">Below 50F</span><span class="barwrap"><span class='track'><span class="bar" style="width:88.6%"></span></span></span><span class="val">36,037 MW</span></div>
+<div class="row"><span class="lab">50-65F</span><span class="barwrap"><span class='track'><span class="bar" style="width:79.5%"></span></span></span><span class="val">32,361 MW</span></div>
+<div class="row"><span class="lab">65-80F</span><span class="barwrap"><span class='track'><span class="bar" style="width:80.2%"></span></span></span><span class="val">32,642 MW</span></div>
+<div class="row"><span class="lab">80-95F</span><span class="barwrap"><span class='track'><span class="bar" style="width:100.0%"></span></span></span><span class="val">40,696 MW</span></div>
 
 <p class="sub">Cooling load dominates: the 80-95F band averages far above mild-weather bands, with a smaller heating bump below 50F.</p></section>
 <section><h2>Peak load days - top 10</h2><table><tr><th>date</th><th>ercot_zone</th><th>avg_temp_f</th><th>humidity_pct</th><th>demand_mw</th><th>wind_generation_mw</th><th>net_demand_mw</th><th>wind_share_pct</th></tr><tr><td>2025-06-05</td><td>North</td><td>93.6</td><td>55.0</td><td>49533.0</td><td>22457.0</td><td>27076.0</td><td>45.34</td></tr>
