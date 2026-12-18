@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Energy and Weather Pipeline - Dashboard</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+main{max-width:960px;margin:0 auto;padding:24px}
+h1{margin-bottom:4px} .sub{color:#94a3b8}
+.badge{display:inline-block;background:#b45309;color:#fff;padding:2px 10px;border-radius:999px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+.card{background:#1e293b;border-radius:12px;padding:16px}
+.card .k{color:#94a3b8;font-size:13px} .card .v{font-size:26px;font-weight:700;margin-top:4px}
+section{background:#1e293b;border-radius:12px;padding:18px;margin:14px 0}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.lab{width:110px;text-align:right;color:#cbd5e1} .val{width:110px}
+.barwrap{flex:1;background:#334155;border-radius:6px;height:18px}
+.bar{display:block;height:18px;background:#f59e0b;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid #334155;padding:6px 8px;text-align:left}
+footer{color:#94a3b8;font-size:13px;margin:20px 0}
+</style></head><body><main>
+<h1>Texas Energy and Weather Pipeline</h1>
+<p class="sub">ERCOT-style daily demand vs weather - 2025-01-01 to 2025-06-29 - 180 days - zones: Central, Houston, North, South, West</p>
+<p><span class="badge">Synthetic sample data - not real ERCOT or NOAA data</span></p>
+<div class="cards">
+<div class="card"><div class="k">Average demand</div><div class="v">34,763.8 MW</div></div>
+<div class="card"><div class="k">Peak demand</div><div class="v">49,533 MW</div><div class="k">2025-06-05 - North - 93.6F</div></div>
+<div class="card"><div class="k">Demand vs temperature correlation</div><div class="v">0.5589</div></div>
+<div class="card"><div class="k">Average wind share</div><div class="v">42.51%</div><div class="k">of demand</div></div>
+<div class="card"><div class="k">Average temperature</div><div class="v">67.4F</div></div>
+<div class="card"><div class="k">Average net demand</div><div class="v">19,980.6 MW</div><div class="k">demand minus wind</div></div>
+</div>
+<section><h2>Average demand by ERCOT zone</h2><div class="row"><span class="lab">West</span><span class="barwrap"><span class="bar" style="width:100.0%"></span></span><span class="val">35,499 MW</span></div>
+<div class="row"><span class="lab">Houston</span><span class="barwrap"><span class="bar" style="width:99.8%"></span></span><span class="val">35,424 MW</span></div>
+<div class="row"><span class="lab">Central</span><span class="barwrap"><span class="bar" style="width:97.7%"></span></span><span class="val">34,683 MW</span></div>
+<div class="row"><span class="lab">North</span><span class="barwrap"><span class="bar" style="width:96.2%"></span></span><span class="val">34,159 MW</span></div>
+<div class="row"><span class="lab">South</span><span class="barwrap"><span class="bar" style="width:94.7%"></span></span><span class="val">33,635 MW</span></div>
+</section>
+<section><h2>Average demand by month</h2><div class="row"><span class="lab">2025-01</span><span class="barwrap"><span class="bar" style="width:84.2%"></span></span><span class="val">34,252 MW</span></div>
+<div class="row"><span class="lab">2025-02</span><span class="barwrap"><span class="bar" style="width:80.3%"></span></span><span class="val">32,671 MW</span></div>
+<div class="row"><span class="lab">2025-03</span><span class="barwrap"><span class="bar" style="width:79.1%"></span></span><span class="val">32,180 MW</span></div>
+<div class="row"><span class="lab">2025-04</span><span class="barwrap"><span class="bar" style="width:79.3%"></span></span><span class="val">32,275 MW</span></div>
+<div class="row"><span class="lab">2025-05</span><span class="barwrap"><span class="bar" style="width:90.0%"></span></span><span class="val">36,617 MW</span></div>
+<div class="row"><span class="lab">2025-06</span><span class="barwrap"><span class="bar" style="width:100.0%"></span></span><span class="val">40,687 MW</span></div>
+
+<p class="sub">Demand rises into summer as average temperature climbs from 50.2F in 2025-01 to 84.9F in 2025-06.</p></section>
+<section><h2>Average demand by temperature band</h2><div class="row"><span class="lab">Below 50F</span><span class="barwrap"><span class="bar" style="width:88.6%"></span></span><span class="val">36,037 MW</span></div>
+<div class="row"><span class="lab">50-65F</span><span class="barwrap"><span class="bar" style="width:79.5%"></span></span><span class="val">32,361 MW</span></div>
+<div class="row"><span class="lab">65-80F</span><span class="barwrap"><span class="bar" style="width:80.2%"></span></span><span class="val">32,642 MW</span></div>
+<div class="row"><span class="lab">80-95F</span><span class="barwrap"><span class="bar" style="width:100.0%"></span></span><span class="val">40,696 MW</span></div>
+
+<p class="sub">Cooling load dominates: the 80-95F band averages far above mild-weather bands, with a smaller heating bump below 50F.</p></section>
+<section><h2>Peak load days - top 10</h2><table><tr><th>date</th><th>ercot_zone</th><th>avg_temp_f</th><th>humidity_pct</th><th>demand_mw</th><th>wind_generation_mw</th><th>net_demand_mw</th><th>wind_share_pct</th></tr><tr><td>2025-06-05</td><td>North</td><td>93.6</td><td>55.0</td><td>49533.0</td><td>22457.0</td><td>27076.0</td><td>45.34</td></tr>
+<tr><td>2025-06-10</td><td>Central</td><td>89.0</td><td>72.0</td><td>45857.0</td><td>21581.0</td><td>24276.0</td><td>47.06</td></tr>
+<tr><td>2025-06-24</td><td>North</td><td>90.0</td><td>54.0</td><td>45584.0</td><td>17098.0</td><td>28486.0</td><td>37.51</td></tr>
+<tr><td>2025-06-19</td><td>Houston</td><td>88.8</td><td>73.0</td><td>44370.0</td><td>21450.0</td><td>22920.0</td><td>48.34</td></tr>
+<tr><td>2025-06-18</td><td>West</td><td>88.4</td><td>89.0</td><td>44214.0</td><td>17362.0</td><td>26852.0</td><td>39.27</td></tr>
+<tr><td>2025-06-03</td><td>Central</td><td>90.0</td><td>59.0</td><td>44013.0</td><td>18198.0</td><td>25815.0</td><td>41.35</td></tr>
+<tr><td>2025-06-06</td><td>West</td><td>88.8</td><td>32.0</td><td>43938.0</td><td>17762.0</td><td>26176.0</td><td>40.43</td></tr>
+<tr><td>2025-06-02</td><td>South</td><td>85.9</td><td>85.0</td><td>43748.0</td><td>17151.0</td><td>26597.0</td><td>39.2</td></tr>
+<tr><td>2025-06-20</td><td>West</td><td>87.8</td><td>87.0</td><td>43375.0</td><td>20830.0</td><td>22545.0</td><td>48.02</td></tr>
+<tr><td>2025-06-23</td><td>West</td><td>87.7</td><td>83.0</td><td>43012.0</td><td>20093.0</td><td>22919.0</td><td>46.71</td></tr>
+</table></section>
+<footer>Built from output/ Gold KPI tables produced by src/run_pipeline.py on the synthetic sample in data/sample/. Real version would ingest ERCOT load and NOAA weather into ADLS Gen2 Bronze, clean in Databricks PySpark Silver, and publish Gold Delta tables. Plain local dashboard - no external assets.</footer>
+</main></body></html>
